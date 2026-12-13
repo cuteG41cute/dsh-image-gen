@@ -20,7 +20,9 @@ Provider 与模型，并快速生成一张测试图（内联预览 + 保存路�
 ## 配置
 全局（非按项目）存于 `~/.dsh/image-gen-config.json`：
 `{providers:[{name,baseURL,apiKey,models[]}], defaultProvider, defaultModel, outputDir}`。
-文件不存在时自动用内置 seed（zhipu CogView + MiniMax H3，均已验证可用）写入。
+仓库不带任何 API key，也没有占位/seed 配置：文件不存在或无效时**不会自动写盘**，
+`get-config` 返回 `config: null`，「生图」面板显示空表单供添加 provider；在面板里
+保存后才会写入该文件。
 
 ## 安装
 包体在 `<workspace>/dsh-image-gen`，安装到本 profile 的
